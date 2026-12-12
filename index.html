@@ -44,6 +44,59 @@ footer{border-top:1px solid var(--line);padding:38px 0 22px;background:#08090b}.
 @media(max-width:900px){.navlinks,.nav-cta{display:none}.menu-btn{display:block;margin-inline-start:auto}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-copy{text-align:center}.hero-copy p{margin:auto}.hero-actions,.hero-note{justify-content:center}.editorial-art{min-height:290px}.orbit{width:245px}.orbit-core strong{font-size:45px}.quickbar .wrap{grid-template-columns:repeat(2,1fr)}.quick:nth-child(2){border-left:0}.quick:nth-child(-n+2){border-bottom:1px solid var(--line)}.category-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.nav{height:66px}.brand{font-size:20px}.brand-mark{width:34px;height:34px}.hero{padding:58px 0 42px}h1{font-size:37px}.hero p{font-size:13px}.editorial-art{min-height:245px}.orbit{width:205px}.orbit-label{font-size:9px;padding:6px 9px}.l3{left:-15px}.quick{padding:14px 10px}.quick b{font-size:11px}.quick small{font-size:9px}section{padding:55px 0}.section-head{align-items:start;flex-direction:column;gap:8px}.path-grid,.media-grid{grid-template-columns:1fr}.path-card{min-height:220px;padding:22px}.category-grid{gap:8px}.category{padding:11px 9px;gap:8px;min-height:68px}.category .ico{width:32px;height:32px;flex-basis:32px;font-size:16px}.category b{font-size:10px}.category small{font-size:9px}.controls{align-items:stretch}.search{min-width:100%}.media-card{padding:16px;gap:13px}.media-art{width:76px;height:76px;flex-basis:76px;font-size:27px}.quote-band .wrap{align-items:start;flex-direction:column}.footer-links{gap:22px}.copyright{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* نسخه طراحی شماره ۲: هویت روشن، تحریریه‌ای و کتاب‌محور */
+:root{--bg:#f4f0e7;--surface:#fffdf8;--surface2:#eee8dc;--text:#24231f;--muted:#77736a;--line:#ded7c9;--gold:#a77d35;--gold2:#79551d;--green:#718c78;--max:1200px}
+body{background:var(--bg);color:var(--text)}
+header{background:#f8f5edee;border-bottom:1px solid #ded7c9}
+.brand-mark{background:#26251f;color:#e7c77e;border-color:#26251f}
+.navlinks a{color:#625e55}.navlinks a:hover,.navlinks a.active{color:#8b6427}
+.nav-cta,.btn{border-radius:5px}.nav-cta,.btn.primary{background:#292820;color:#f7edda;border-color:#292820}
+.btn.ghost{border-color:#cfc6b6;color:#302e28;background:transparent}
+.hero{background:linear-gradient(115deg,#eee7d9 0%,#f8f5ed 55%,#e8dfcf 100%);padding:74px 0 66px}
+.hero:after{opacity:.16;background-image:linear-gradient(#8f7a5410 1px,transparent 1px),linear-gradient(90deg,#8f7a5410 1px,transparent 1px)}
+.hero-grid{grid-template-columns:1fr 1fr;gap:55px}
+.hero-copy{text-align:right}
+.hero p{color:#625e55}
+.hero-note{color:#77736a}
+.eyebrow{color:#805c25}
+.orbit{width:min(390px,85vw);border:0;border-radius:18px;background:linear-gradient(145deg,#d8c8aa,#f7f0e2 58%,#c6b18b);box-shadow:0 24px 55px #59462922;aspect-ratio:1.12;overflow:hidden}
+.orbit:before{inset:14px;border:1px solid #fff9;border-radius:12px}
+.orbit:after{display:none}
+.orbit-core{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.orbit-core strong{font-family:Georgia,serif;font-size:72px;letter-spacing:-5px;color:#292820;text-shadow:2px 3px 0 #fff7}
+.orbit-core span{color:#6d542f;letter-spacing:5px;font-size:11px}
+.orbit-label{background:#f8f3e8;border:1px solid #b99b66;color:#54452d;border-radius:3px;box-shadow:0 8px 18px #57462a18}
+.l1{top:22px;right:20px}.l2{bottom:22px;left:18px}.l3{top:47%;left:12px}
+.quickbar{background:#292820;border-color:#292820}
+.quick{border-color:#ffffff22}.quick b{color:#f5eedf}.quick small{color:#c5bdac}.quick-icon{color:#d8bd83}
+section{background:var(--bg)}
+.path-card{background:#fffdf8;border:1px solid #e0d8c9;border-radius:5px;box-shadow:0 10px 25px #45371d08}
+.path-card:after{border-color:#a77d3528}
+.path-card.mind:after{border-color:#718c7844}
+.path-card p{color:#77736a}.chip{color:#625e55;background:#f4f0e7;border-color:#e4dccd}
+#categories,#media{background:#eee8dc!important;border-color:#ded7c9!important}
+.filter{color:#625e55;background:#fffdf8;border-color:#d8d0c1;border-radius:4px}
+.filter.active,.filter:hover{color:#76551f;border-color:#a77d35;background:#e8ddc8}
+.search input{background:#fffdf8;color:#24231f;border-color:#d8d0c1;border-radius:4px}
+.category{background:#fffdf8;color:#292820;border-color:#e0d8c9;border-radius:5px}
+.category:hover{background:#f8f1e4;border-color:#b18a4c}
+.category .ico{background:#eee5d4;color:#87642e;border-radius:4px}
+.content-empty{background:#fffdf8;border:1px dashed #bda678;border-radius:5px}
+.content-empty p{color:#77736a}
+.media-card{background:#fffdf8;border-color:#e0d8c9;border-radius:5px}
+.media-art{background:#eee5d4;border-color:#d9c9aa;color:#79551d;border-radius:5px}
+.soon{color:#79551d;border-color:#c9b17e;border-radius:3px}
+.quote-band{background:#292820;border-color:#292820}
+.quote-band blockquote{color:#f5eedf}.quote-band blockquote span{color:#e2c58b}
+footer{background:#24231f;border-color:#3b3931}
+.footer-brand p,.footer-links a{color:#c1bbae}.footer-links b{color:#e2c58b}
+.copyright{border-color:#ffffff22;color:#aaa395}
+.mobile-panel{background:#f8f5ed;color:#24231f}
+.mobile-panel a{border-color:#ded7c9}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{text-align:center}.hero{padding-top:56px}}
+@media(max-width:600px){.hero{padding:48px 0 38px}.orbit{width:250px}}
+
 </style>
 </head>
 <body>
@@ -72,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 22px;background:#08090b}.
    <div class="hero-note"><span class="dot"></span> مجله، پادکست و ویدئو؛ در یک مسیر محتوایی یکپارچه</div>
   </div>
   <div class="editorial-art" aria-label="نشان گرافیکی DigiBenis">
-   <div class="orbit"><div class="orbit-core"><strong>دب</strong><span>DIGIBENIS</span></div><span class="orbit-label l1">دانش و تجربه</span><span class="orbit-label l2">بازار و زندگی</span><span class="orbit-label l3">اندیشه و آینده</span></div>
+   <div class="orbit" role="img" aria-label="نشان تحریریه DigiBenis"><div class="orbit-core"><strong>دب</strong><span>DIGIBENIS</span><span style="margin-top:20px;font-size:12px;letter-spacing:0;color:#65583f">مجله‌ای برای اندیشه و زندگی</span></div><span class="orbit-label l1">دانش و تجربه</span><span class="orbit-label l2">بازار و زندگی</span><span class="orbit-label l3">اندیشه و آینده</span></div>
   </div>
  </div>
 </section>
