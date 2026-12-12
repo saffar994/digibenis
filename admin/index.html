@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e7">
+<title>مدیریت DigiBenis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e7;--paper:#fffdf8;--ink:#24231f;--muted:#817d73;--line:#e9e3d7;--gold:#b18a42;--gold2:#d9bd7c;--dark:#24231f;--green:#47765c;--red:#b45b50;--shadow:0 12px 35px #382c1510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Arial,sans-serif;line-height:1.8}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:#25241f;color:#f6f1e6;padding:25px 17px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:42px;height:42px;border:1px solid #c5a35d;border-radius:13px;display:grid;place-items:center;color:#e5cb91;font-weight:900;font-size:17px}.brand strong{font-size:21px;letter-spacing:-.6px}.brand strong span{color:#d8b66d}.brand small{display:block;color:#b9b2a3;font-size:10px;letter-spacing:1.5px;margin-top:-4px}.nav-label{font-size:10px;color:#9e988c;padding:0 12px;margin:4px 0 8px}.nav{display:grid;gap:5px}.nav button{width:100%;border:0;background:transparent;color:#d1cbbf;text-align:right;padding:11px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:#3a372e;color:#f2d99e}.nav .ico{width:22px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:17px 8px 0;color:#aaa394;font-size:11px}.side-bottom b{color:#e6d4ad;display:block;font-size:12px;margin-bottom:3px}
+main{min-width:0;padding:27px clamp(16px,3vw,42px) 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.view-site{border:1px solid var(--line);background:var(--paper);padding:9px 14px;border-radius:9px;font-size:11px}.avatar{width:38px;height:38px;border-radius:50%;background:#e9ddc2;color:#6c5428;display:grid;place-items:center;font-weight:800}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:23px}.welcome h1{font-size:25px;margin:0 0 3px;font-weight:900}.welcome p{margin:0;color:var(--muted);font-size:12px}.date{font-size:11px;color:var(--muted);background:#ebe5d8;border-radius:8px;padding:7px 11px}
+.notice{background:#fff7e5;border:1px solid #ead9b1;color:#755b2b;padding:12px 15px;border-radius:11px;font-size:11px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start}.notice b{display:block;font-size:12px;margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;display:grid;place-items:center;background:#f1eadb;border-radius:10px;color:#8b6b31;font-size:17px}.stat strong{display:block;font-size:26px;margin:9px 0 0;line-height:1.3}.stat small{font-size:10px;color:var(--muted)}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:16px}.panel{padding:19px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h2{font-size:14px;margin:0}.muted{font-size:10px;color:var(--muted)}.btn{border:0;border-radius:9px;padding:9px 14px;background:var(--dark);color:#f7efd9;font-size:11px;font-weight:700}.btn.gold{background:linear-gradient(120deg,#d9bd7c,#b18a42);color:#211b10}.btn.soft{background:#f1eadb;color:#6b5427}.btn.danger{background:#f8e9e6;color:#9c4941}.btn.small{padding:6px 10px;font-size:10px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:right;color:var(--muted);font-size:10px;font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #eee9df;font-size:11px}tr:last-child td{border-bottom:0}.product{display:flex;align-items:center;gap:10px}.thumb{width:39px;height:39px;border-radius:9px;background:#eee8dc;display:grid;place-items:center;font-size:19px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.product b{display:block;font-size:11px}.product small{display:block;color:var(--muted);font-size:9px}.status{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:20px;font-size:9px;background:#eaf2eb;color:#47765c}.status:before{content:"";width:5px;height:5px;background:currentColor;border-radius:50%}.status.pending{background:#fff2d8;color:#9a742b}.status.off{background:#f2e9e7;color:#a65a50}
+.quick-list{display:grid;gap:9px}.quick{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:10px}.quick-icon{width:36px;height:36px;border-radius:10px;background:#f1eadb;color:#896b36;display:grid;place-items:center;font-size:16px}.quick b{display:block;font-size:11px}.quick small{color:var(--muted);font-size:9px}.quick .arrow{margin-right:auto;color:#a79c85}
+.activity{display:grid;gap:13px}.activity-item{display:flex;gap:10px;align-items:flex-start}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}.activity-item b{display:block;font-size:10px}.activity-item small{color:var(--muted);font-size:9px}
+.section{display:none}.section.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px}.section-title h1{font-size:22px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.search{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 12px;min-width:220px;font-size:11px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:2px solid #b18a4220}.empty{padding:38px;text-align:center;color:var(--muted);font-size:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#18160f80;z-index:20;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{background:var(--paper);width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{font-size:17px;margin:0}.close{border:0;background:#f1eadb;border-radius:8px;width:32px;height:32px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;font-size:11px;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.upload{border:1px dashed #cdbb91;border-radius:10px;padding:13px;text-align:center;background:#fbf8f0;font-size:10px;color:var(--muted)}.upload input{display:none}.preview{max-width:100%;max-height:120px;display:none;margin:10px auto 0;border-radius:8px}.form-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:17px}
+.mobile-menu{display:none;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 11px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.sidebar{width:220px}.app{grid-template-columns:220px 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:15;right:-260px;top:0;width:245px;transition:.25s;box-shadow:0 0 0 100vmax #0000}.sidebar.open{right:0;box-shadow:0 0 0 100vmax #0006}.mobile-menu{display:inline-block}.topbar{margin-bottom:20px}.welcome{align-items:flex-start;flex-direction:column}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}main{padding:17px 13px 35px}.view-site{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="mark">DB</div><div><strong>Digi<span>Benis</span></strong><small>CONTROL CENTER</small></div></div>
+ <div><div class="nav-label">مدیریت اصلی</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>نمای کلی</button>
+  <button data-page="products"><span class="ico">▣</span>محصولات</button>
+  <button data-page="orders"><span class="ico">▤</span>سفارش‌ها</button>
+  <button data-page="articles"><span class="ico">▧</span>مقاله‌ها</button>
+  <button data-page="media"><span class="ico">♫</span>رسانه‌ها</button>
+  <button data-page="categories"><span class="ico">▦</span>دسته‌بندی‌ها</button>
+ </nav></div>
+ <div><div class="nav-label">تنظیمات</div><nav class="nav">
+  <button data-page="settings"><span class="ico">⚙</span>تنظیمات سایت</button>
+ </nav></div>
+ <div class="side-bottom"><b>مدیریت یکپارچه DigiBenis</b>نسخه نمایشی رابط کاربری<br>اتصال به سرور در مرحله بعد</div>
+</aside>
+<main>
+ <div class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">DigiBenis <span> / </span> <b id="crumb">نمای کلی</b></div></div><div class="top-actions"><a class="view-site" href="../" target="_blank" rel="noopener">مشاهده وب‌سایت ↗</a><div class="avatar">DB</div></div></div>
+ <section class="section active" id="dashboard">
+  <div class="welcome"><div><h1>سلام، به فضای مدیریت خوش آمدی</h1><p>از اینجا محتوای DigiBenis را در یک نقطه مدیریت کن.</p></div><span class="date">پیش‌نمایش پنل مدیریت</span></div>
+  <div class="notice"><span>ⓘ</span><div><b>این نسخه، نمونه تعاملی پنل است.</b>اطلاعات نمایشی هستند و تغییرات هنوز به سایت عمومی یا سرور منتقل نمی‌شوند. برای استفاده واقعی باید ورود امن، پایگاه داده و فضای ذخیره‌سازی تصاویر متصل شود.</div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-head"><span>محصولات ثبت‌شده</span><span class="stat-icon">▣</span></div><strong id="statProducts">۱۲</strong><small>نمونه نمایشی</small></div>
+   <div class="stat"><div class="stat-head"><span>مقاله‌ها</span><span class="stat-icon">▧</span></div><strong>۲۸</strong><small>محتوای نمونه</small></div>
+   <div class="stat"><div class="stat-head"><span>سفارش‌های امروز</span><span class="stat-icon">▤</span></div><strong>۰</strong><small>اتصال سفارش هنوز فعال نیست</small></div>
+   <div class="stat"><div class="stat-head"><span>رسانه‌ها</span><span class="stat-icon">♫</span></div><strong>۶</strong><small>پادکست و ویدئو</small></div>
+  </div>
+  <div class="grid-main">
+   <div class="panel"><div class="panel-head"><h2>آخرین محصولات</h2><button class="btn soft" data-goto="products">مدیریت محصولات ←</button></div><div class="table-wrap"><table><thead><tr><th>محصول</th><th>دسته</th><th>قیمت</th><th>وضعیت</th></tr></thead><tbody id="recentRows">
+    <tr><td><div class="product"><span class="thumb">🎧</span><span><b>هدفون بی‌سیم</b><small>DB-P001</small></span></div></td><td>کالای فیزیکی</td><td>—</td><td><span class="status">پیش‌نویس</span></td></tr>
+    <tr><td><div class="product"><span class="thumb">📘</span><span><b>راهنمای کسب‌وکار دیجیتال</b><small>DB-D002</small></span></div></td><td>محصول دیجیتال</td><td>—</td><td><span class="status pending">نیازمند تکمیل</span></td></tr>
+   </tbody></table></div></div>
+   <div class="panel"><div class="panel-head"><h2>دسترسی سریع</h2><span class="muted">میان‌برها</span></div><div class="quick-list">
+    <button class="quick" data-goto="products"><span class="quick-icon">＋</span><span><b>افزودن محصول</b><small>ثبت محصول و مشخصات</small></span><span class="arrow">←</span></button>
+    <button class="quick" data-goto="articles"><span class="quick-icon">✎</span><span><b>نوشتن مقاله</b><small>مدیریت محتوای مجله</small></span><span class="arrow">←</span></button>
+    <button class="quick" data-goto="media"><span class="quick-icon">♫</span><span><b>افزودن رسانه</b><small>پادکست و ویدئو</small></span><span class="arrow">←</span></button>
+   </div></div>
+   <div class="panel"><div class="panel-head"><h2>فعالیت‌های اخیر</h2><span class="muted">نمونه</span></div><div class="activity">
+    <div class="activity-item"><i class="dot"></i><div><b>ساختار فروشگاه آماده بازبینی است</b><small>بخش محصولات</small></div></div>
+    <div class="activity-item"><i class="dot"></i><div><b>دسته‌بندی‌های محتوایی تعریف شده‌اند</b><small>ساختار مجله</small></div></div>
+    <div class="activity-item"><i class="dot"></i><div><b>اتصال پایگاه داده در انتظار اجراست</b><small>مرحله فنی بعدی</small></div></div>
+   </div></div>
+   <div class="panel"><div class="panel-head"><h2>وضعیت زیرساخت</h2></div><div class="activity">
+    <div class="activity-item"><i class="dot"></i><div><b>رابط کاربری پنل</b><small>طراحی اولیه آماده</small></div></div>
+    <div class="activity-item"><i class="dot" style="background:#bd665a"></i><div><b>ورود امن مدیر</b><small>هنوز پیاده‌سازی نشده</small></div></div>
+    <div class="activity-item"><i class="dot" style="background:#bd665a"></i><div><b>ذخیره‌سازی دائمی</b><small>نیازمند دیتابیس و فضای فایل</small></div></div>
+   </div></div>
+  </div>
+ </section>
+ <section class="section" id="products">
+  <div class="section-title"><div><h1>مدیریت محصولات</h1><p>محصولات فیزیکی، دیجیتال و خدمات DigiBenis</p></div><button class="btn gold" id="addProduct">＋ افزودن محصول</button></div>
+  <div class="notice"><span>ⓘ</span><div>افزودن و جست‌وجو در این پیش‌نمایش داخل همین صفحه کار می‌کند؛ برای ثبت دائمی و نمایش عمومی باید به پایگاه داده متصل شود.</div></div>
+  <div class="toolbar"><input class="search" id="productSearch" placeholder="جست‌وجوی نام محصول یا دسته..."><select class="search" id="productFilter"><option value="">همه دسته‌ها</option><option>کالای فیزیکی</option><option>محصول دیجیتال</option><option>خدمات تخصصی</option><option>هوش مصنوعی</option></select></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>محصول</th><th>دسته‌بندی</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+ </section>
+ <section class="section" id="orders"><div class="section-title"><div><h1>سفارش‌ها</h1><p>پیگیری سفارش‌های مشتریان</p></div></div><div class="notice"><span>ⓘ</span><div>سیستم ثبت سفارش و پرداخت هنوز به سایت متصل نشده است؛ این بخش پس از راه‌اندازی فروشگاه واقعی فعال خواهد شد.</div></div><div class="panel empty">هنوز داده واقعی برای نمایش سفارش‌ها وجود ندارد.</div></section>
+ <section class="section" id="articles"><div class="section-title"><div><h1>مدیریت مقاله‌ها</h1><p>انتشار و سازمان‌دهی نوشته‌های مجله</p></div><button class="btn gold" id="articleDemo">＋ مقاله جدید</button></div><div class="panel"><div class="empty">فضای مدیریت مقاله‌ها در مرحله بعد به ویرایشگر محتوا و آرشیو وبلاگ متصل می‌شود.</div></div></section>
+ <section class="section" id="media"><div class="section-title"><div><h1>رسانه‌ها</h1><p>مدیریت پادکست، کتاب صوتی و ویدئو</p></div><button class="btn gold" id="mediaDemo">＋ افزودن رسانه</button></div><div class="panel"><div class="empty">کتابخانه رسانه پس از اتصال فضای ذخیره‌سازی فایل راه‌اندازی می‌شود.</div></div></section>
+ <section class="section" id="categories"><div class="section-title"><div><h1>دسته‌بندی‌ها</h1><p>ساختار محتوایی و صنفی DigiBenis</p></div></div><div class="panel"><div class="quick-list"><div class="quick"><span class="quick-icon">▣</span><span><b>کسب‌وکار و بازار</b><small>پوشاک، تجهیزات، فناوری، خانه، خودرو و خدمات</small></span></div><div class="quick"><span class="quick-icon">✦</span><span><b>اندیشه و یادگیری</b><small>خودشناسی، فلسفه، کتاب، آگاهی و توسعه فردی</small></span></div><div class="quick"><span class="quick-icon">♫</span><span><b>رسانه‌ها</b><small>مقاله، پادکست، کتاب صوتی و ویدئو</small></span></div></div></div></section>
+ <section class="section" id="settings"><div class="section-title"><div><h1>تنظیمات سایت</h1><p>اطلاعات پایه و تنظیمات مدیریتی</p></div></div><div class="panel"><p style="font-size:12px">تنظیمات عمومی، اطلاعات تماس، نقش‌های کاربری، امنیت و اتصال سرویس‌ها در نسخه عملیاتی اضافه خواهند شد.</p></div></section>
+</main>
+</div>
+<div class="modal-backdrop" id="productModal"><div class="modal"><div class="modal-head"><h2>افزودن محصول جدید</h2><button class="close" id="closeModal">×</button></div>
+<form id="productForm"><div class="form-grid">
+ <div class="field full"><label>تصویر محصول</label><label class="upload" for="productImage">برای انتخاب تصویر کلیک کن یا فایل را اینجا قرار بده<input type="file" id="productImage" accept="image/*"><img class="preview" id="imagePreview" alt="پیش‌نمایش تصویر"></label></div>
+ <div class="field"><label for="pName">نام محصول *</label><input id="pName" required placeholder="مثلاً هدفون بی‌سیم"></div>
+ <div class="field"><label for="pCategory">دسته‌بندی *</label><select id="pCategory"><option>کالای فیزیکی</option><option>محصول دیجیتال</option><option>خدمات تخصصی</option><option>هوش مصنوعی</option></select></div>
+ <div class="field"><label for="pPrice">قیمت (تومان)</label><input id="pPrice" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰۰"></div>
+ <div class="field"><label for="pStatus">وضعیت انتشار</label><select id="pStatus"><option>پیش‌نویس</option><option>منتشرشده</option><option>ناموجود</option></select></div>
+ <div class="field full"><label for="pDesc">توضیحات کوتاه</label><textarea id="pDesc" placeholder="مشخصات و توضیحات محصول..."></textarea></div>
+ </div><div class="form-actions"><button class="btn gold" type="submit">ثبت در پیش‌نمایش</button><button class="btn soft" type="button" id="cancelModal">انصراف</button></div></form></div></div>
+<script>
+const pages={dashboard:"نمای کلی",products:"محصولات",orders:"سفارش‌ها",articles:"مقاله‌ها",media:"رسانه‌ها",categories:"دسته‌بندی‌ها",settings:"تنظیمات سایت"};
+const navButtons=[...document.querySelectorAll("[data-page]")];
+function showPage(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=pages[id]||"مدیریت";document.getElementById("sidebar").classList.remove("open");}
+navButtons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+let products=[
+{name:"هدفون بی‌سیم",category:"کالای فیزیکی",price:"",status:"پیش‌نویس",icon:"🎧"},
+{name:"راهنمای کسب‌وکار دیجیتال",category:"محصول دیجیتال",price:"",status:"پیش‌نویس",icon:"📘"},
+{name:"بسته پرامپت تولید محتوا",category:"هوش مصنوعی",price:"",status:"پیش‌نویس",icon:"✦"},
+{name:"قالب طراحی برند",category:"خدمات تخصصی",price:"",status:"ناموجود",icon:"▧"}
+];
+const rows=document.getElementById("productRows");
+function renderProducts(){const q=document.getElementById("productSearch").value.trim().toLowerCase(),f=document.getElementById("productFilter").value;const list=products.filter(p=>(!q||(p.name+" "+p.category).toLowerCase().includes(q))&&(!f||p.category===f));rows.innerHTML=list.length?list.map((p,i)=>'<tr><td><div class="product"><span class="thumb">'+(p.image?'<img src="'+p.image+'" alt="">':p.icon)+'</span><span><b>'+escapeHtml(p.name)+'</b><small>محصول نمایشی</small></span></div></td><td>'+escapeHtml(p.category)+'</td><td>'+(p.price?escapeHtml(p.price)+" تومان":"—")+'</td><td><span class="status '+(p.status==="پیش‌نویس"?"pending":p.status==="ناموجود"?"off":"")+'">'+p.status+'</span></td><td><button class="btn small danger" data-remove="'+products.indexOf(p)+'">حذف از پیش‌نمایش</button></td></tr>').join(""):'<tr><td colspan="5" class="empty">محصولی پیدا نشد.</td></tr>';document.getElementById("statProducts").textContent=String(products.length).toLocaleString("fa-IR");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+rows.addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){products.splice(Number(b.dataset.remove),1);renderProducts();}});
+document.getElementById("productSearch").addEventListener("input",renderProducts);document.getElementById("productFilter").addEventListener("change",renderProducts);
+const modal=document.getElementById("productModal");const openModal=()=>modal.classList.add("open"),closeModal=()=>modal.classList.remove("open");
+document.getElementById("addProduct").addEventListener("click",openModal);document.getElementById("closeModal").addEventListener("click",closeModal);document.getElementById("cancelModal").addEventListener("click",closeModal);
+let imageData="";document.getElementById("productImage").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{imageData=reader.result;const img=document.getElementById("imagePreview");img.src=imageData;img.style.display="block";};reader.readAsDataURL(file);});
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();products.unshift({name:document.getElementById("pName").value,category:document.getElementById("pCategory").value,price:document.getElementById("pPrice").value,status:document.getElementById("pStatus").value,image:imageData,icon:"▣"});renderProducts();e.target.reset();imageData="";document.getElementById("imagePreview").style.display="none";closeModal();showPage("products");});
+document.getElementById("articleDemo").addEventListener("click",()=>alert("ویرایشگر مقاله در مرحله اتصال سیستم محتوا ساخته می‌شود."));
+document.getElementById("mediaDemo").addEventListener("click",()=>alert("بارگذاری رسانه پس از اتصال فضای ذخیره‌سازی فعال می‌شود."));
+renderProducts();
+</script>
+</body></html>
