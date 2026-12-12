@@ -37,15 +37,32 @@ footer{background:#090909;color:#f6f0e5;padding:32px 0 16px}.footer-grid{display
 @media(max-width:650px){.resume-showcase{grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding:23px 19px;min-height:0;border-radius:20px}.resume-showcase h2{font-size:23px}.resume-showcase p{font-size:12px;line-height:2}.resume-monogram{width:83px;height:83px;font-size:30px}.resume-action .btn{font-size:11px;padding:9px 12px;white-space:normal;text-align:center}.resume-caption{font-size:8px}.resume-tags{gap:5px}.resume-tags span{font-size:9px;padding:4px 8px}}
 @media(max-width:390px){.resume-showcase{grid-template-columns:1fr}.resume-action{flex-direction:row;justify-content:space-between;margin-top:8px}.resume-monogram{width:65px;height:65px;font-size:25px}.resume-caption{display:none}}
 
+
+/* DigiBenis service identity */
+.services-section{padding:42px 0 48px;background:linear-gradient(180deg,#f6f0e5,#efe5d3)}
+.services-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.services-heading h2{font-size:27px;margin:0;border-right:4px solid var(--gold);padding-right:12px}
+.services-heading p{font-size:12px;color:#756b5b;margin:0}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{position:relative;overflow:hidden;background:#10100f;color:#f8f1e5;border:1px solid #c69a4355;border-radius:18px;padding:23px 22px;min-height:205px;box-shadow:0 12px 28px #33220d13;transition:transform .2s,box-shadow .2s}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 17px 35px #33220d20}
+.service-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #d5aa5438;border-radius:50%;left:-62px;bottom:-92px;box-shadow:0 0 0 15px #d5aa5410,0 0 0 32px #d5aa5408}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#f2d28d,#b98732);color:#17120a;font-size:24px;margin-bottom:13px}
+.service-card h3{font-size:17px;margin:0 0 7px;color:#f4d38d}
+.service-card p{font-size:12px;color:#d4cbbb;line-height:2;margin:0;max-width:340px}
+.service-link{display:inline-block;margin-top:13px;color:#f2d28d;font-size:11px;font-weight:800}
+.services-note{margin-top:16px;padding:12px 16px;border:1px solid #dfcfad;border-radius:12px;background:#fffaf1;color:#756b5b;font-size:11px;text-align:center}
+@media(max-width:650px){.services-section{padding:28px 0}.services-heading{display:block}.services-heading h2{font-size:23px}.services-heading p{margin-top:8px}.service-grid{grid-template-columns:1fr;gap:11px}.service-card{min-height:0;padding:19px}.service-icon{width:42px;height:42px;margin-bottom:8px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="book">▤</span><span>Digi<b>Benis</b></span></a>
-<nav class="links"><a class="active" href="#home">صفحه اصلی</a><a href="#magazine">مجله</a><a href="#media">پادکست‌ها</a><a href="#media">ویدئوها</a><a href="#worlds">دسته‌بندی‌ها</a><a href="resume.html">رزومه من</a><a href="#about">درباره DigiBenis</a><a href="#about">تماس با ما</a></nav>
+<nav class="links"><a class="active" href="#home">صفحه اصلی</a><a href="#magazine">مجله</a><a href="#media">پادکست‌ها</a><a href="#media">ویدئوها</a><a href="#services">خدمات</a><a href="#worlds">دسته‌بندی‌ها</a><a href="resume.html">رزومه من</a><a href="#about">درباره DigiBenis</a><a href="#about">تماس با ما</a></nav>
 <div class="nav-actions"><button class="search-btn" aria-label="جستجو">⌕</button><a class="login" href="#about">ورود / عضویت</a><button class="hamb" id="hamb" aria-label="منو">☰</button></div>
 </div></header>
-<nav class="mobile" id="mobile"><a href="#home">صفحه اصلی</a><a href="#magazine">مجله</a><a href="#media">پادکست‌ها و ویدئوها</a><a href="#worlds">دسته‌بندی‌ها</a><a href="resume.html">رزومه و سوابق حرفه‌ای</a><a href="#about">درباره DigiBenis و تماس</a></nav>
+<nav class="mobile" id="mobile"><a href="#home">صفحه اصلی</a><a href="#magazine">مجله</a><a href="#media">پادکست‌ها و ویدئوها</a><a href="#services">خدمات دیجیتال</a><a href="#worlds">دسته‌بندی‌ها</a><a href="resume.html">رزومه و سوابق حرفه‌ای</a><a href="#about">درباره DigiBenis و تماس</a></nav>
 <main id="home">
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-photo"><img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=1200&q=85" alt="کتاب‌ها و فضای مطالعه"></div>
@@ -75,6 +92,17 @@ footer{background:#090909;color:#f6f0e5;padding:32px 0 16px}.footer-grid{display
 <div class="feature"><i>♧</i><div><b>کیفیت و عمق</b><small>تحلیل، آموزش و اندیشه برای درک بهتر زندگی و کار</small></div></div>
 <div class="feature"><i>↗</i><div><b>آینده‌نگر و هوشمند</b><small>با تمرکز بر فناوری، هوش مصنوعی و نوآوری</small></div></div>
 </div></section>
+
+<section class="services-section" id="services"><div class="wrap">
+<div class="services-heading"><h2>خدمات دیجیتال DigiBenis</h2><p>از ایده تا حضور حرفه‌ای و رشد هوشمند در فضای دیجیتال</p></div>
+<div class="service-grid">
+<article class="service-card"><div class="service-icon">▣</div><h3>طراحی وب‌سایت</h3><p>طراحی وب‌سایت‌های شرکتی، شخصی و فروشگاهی با ساختاری روشن، تجربه کاربری مناسب و هویت بصری هماهنگ.</p><a class="service-link" href="resume.html">آشنایی با سوابق طراحی ←</a></article>
+<article class="service-card"><div class="service-icon">✎</div><h3>محتوا و سئو</h3><p>تولید محتوای هدفمند، بهینه‌سازی برای موتورهای جست‌وجو و کمک به دیده‌شدن بهتر کسب‌وکارها.</p><a class="service-link" href="resume.html">مشاهده مهارت‌ها و تجربه ←</a></article>
+<article class="service-card"><div class="service-icon">✧</div><h3>هوش مصنوعی و اتوماسیون</h3><p>طراحی دستیارهای هوشمند و فرایندهای خودکار برای پاسخ‌گویی، پیگیری و ساده‌ترشدن کارهای روزمره کسب‌وکار.</p><a class="service-link" href="resume.html">درباره تجربه حرفه‌ای ←</a></article>
+</div>
+<div class="services-note">برای بررسی نیاز کسب‌وکار و دریافت اطلاعات بیشتر، از راه‌های ارتباطی درج‌شده در رزومه استفاده کنید.</div>
+</div></section>
+
 </main>
 <section class="section" id="resume-preview"><div class="wrap">
 <div class="resume-showcase">
