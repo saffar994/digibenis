@@ -18,6 +18,25 @@ footer{background:#090909;color:#f6f0e5;padding:32px 0 16px}.footer-grid{display
 .mobile{display:none}
 @media(max-width:900px){.links{gap:12px}.links a{font-size:11px}.hero-grid{gap:15px}.hero-photo{height:320px}.tiles{grid-template-columns:repeat(2,1fr)}.path{padding:18px}.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){header{height:65px}.links,.login,.search-btn{display:none}.hamb{display:block;margin-inline-start:auto}.mobile{position:fixed;inset:65px 0 auto;background:#10100f;color:#fff;z-index:29;padding:10px 5%;display:none;flex-direction:column}.mobile.open{display:flex}.mobile a{padding:12px;border-bottom:1px solid #ffffff20}.hero-grid{grid-template-columns:1fr;gap:0;padding-bottom:20px}.hero-copy{grid-row:1;padding:35px 0 10px;text-align:center}.hero p{font-size:13px;margin:auto}.actions{justify-content:center}.hero-photo{height:230px;border-radius:8px}.hero h1{font-size:35px}.section{padding:25px 0 10px}.two-paths{grid-template-columns:1fr}.path h2{font-size:22px}.tiles{grid-template-columns:repeat(4,1fr)}.tile{min-height:75px}.tile i{font-size:22px}.tile b{font-size:9px}.section-title{align-items:flex-start;flex-direction:column;gap:12px}.section-title h2{font-size:23px}.articles{grid-template-columns:1fr}.thumb{height:205px}.article h3{min-height:0}.features{grid-template-columns:1fr 1fr;gap:5px}.feature{padding:8px 4px;border:0}.feature i{font-size:24px}.feature b{font-size:11px}.feature small{font-size:9px}.footer-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-brand{font-size:28px}.copyright{flex-direction:column}}
+
+/* Resume spotlight card */
+.resume-showcase{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:28px;min-height:255px;padding:30px 34px;border:1px solid #dfcfad;border-radius:24px;background:radial-gradient(ellipse at 8% 15%,#d8b96d35,transparent 18rem),linear-gradient(115deg,#fffdf8 0%,#f5ead7 100%);box-shadow:0 18px 45px #39280e12}
+.resume-showcase:before{content:"";position:absolute;z-index:-1;width:280px;height:280px;border:1px solid #c69a4350;border-radius:50%;left:-105px;top:-155px;box-shadow:0 0 0 22px #c69a4310,0 0 0 48px #c69a4309}
+.resume-showcase:after{content:"PROFILE";position:absolute;z-index:-1;left:18px;bottom:-22px;font:900 74px Georgia,serif;letter-spacing:.04em;color:#8d68201a;direction:ltr}
+.resume-info{position:relative;z-index:1}
+.resume-kicker{display:inline-flex;align-items:center;gap:9px;color:#8b651f;font-size:12px;font-weight:800;margin-bottom:9px}
+.resume-kicker:before{content:"";width:23px;height:2px;background:#c69a43}
+.resume-showcase h2{font-size:clamp(24px,3vw,34px);line-height:1.5;margin:0 0 8px;color:#211e18}
+.resume-showcase p{max-width:700px;margin:0;color:#706757;font-size:13px;line-height:2.1}
+.resume-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.resume-tags span{padding:5px 10px;border:1px solid #e6d8bd;border-radius:20px;background:#fff9ef;color:#79613a;font-size:10px}
+.resume-action{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1}
+.resume-monogram{width:112px;height:112px;display:grid;place-items:center;border-radius:50%;border:1px solid #c69a43;background:radial-gradient(circle at 30% 25%,#f8e7bd,#d5aa5440 75%);box-shadow:0 0 0 9px #c69a4312,0 10px 25px #7e5c201a;color:#6e4e18;font:700 39px Georgia,serif;direction:ltr}
+.resume-action .btn{box-shadow:0 7px 18px #9a722c2b}
+.resume-caption{font-size:9px;color:#9b8866;letter-spacing:.16em;direction:ltr}
+@media(max-width:650px){.resume-showcase{grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding:23px 19px;min-height:0;border-radius:20px}.resume-showcase h2{font-size:23px}.resume-showcase p{font-size:12px;line-height:2}.resume-monogram{width:83px;height:83px;font-size:30px}.resume-action .btn{font-size:11px;padding:9px 12px;white-space:normal;text-align:center}.resume-caption{font-size:8px}.resume-tags{gap:5px}.resume-tags span{font-size:9px;padding:4px 8px}}
+@media(max-width:390px){.resume-showcase{grid-template-columns:1fr}.resume-action{flex-direction:row;justify-content:space-between;margin-top:8px}.resume-monogram{width:65px;height:65px;font-size:25px}.resume-caption{display:none}}
+
 </style>
 </head>
 <body>
@@ -57,7 +76,16 @@ footer{background:#090909;color:#f6f0e5;padding:32px 0 16px}.footer-grid{display
 <div class="feature"><i>↗</i><div><b>آینده‌نگر و هوشمند</b><small>با تمرکز بر فناوری، هوش مصنوعی و نوآوری</small></div></div>
 </div></section>
 </main>
-<section class="section" id="resume-preview"><div class="wrap"><div class="path" style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px"><div><div class="eyebrow" style="color:#8b651f">معرفی و سوابق حرفه‌ای</div><h2 style="margin:4px 0 8px;font-size:25px">احمد صفار بنیس</h2><p style="margin:0;color:#746b5b;font-size:13px">طراحی گرافیک، طراحی وب‌سایت، تولید محتوا، سئو و بازاریابی دیجیتال؛ همراه با تجربه در خدمات چاپ و صنعت تجهیزات دندان‌پزشکی.</p></div><a class="btn gold" href="resume.html" style="white-space:nowrap">مشاهده رزومه کامل ←</a></div></div></section>
+<section class="section" id="resume-preview"><div class="wrap">
+<div class="resume-showcase">
+<div class="resume-info">
+<div class="resume-kicker">معرفی و سوابق حرفه‌ای</div>
+<h2>احمد صفار بنیس</h2>
+<p>طراحی گرافیک، طراحی وب‌سایت، تولید محتوا، سئو و بازاریابی دیجیتال؛ با تجربه در خدمات چاپ و صنعت تجهیزات دندان‌پزشکی و نگاهی رو به آینده در فناوری و هوش مصنوعی.</p>
+<div class="resume-tags"><span>طراحی و وب</span><span>تولید محتوا و سئو</span><span>بازاریابی دیجیتال</span><span>هوش مصنوعی</span></div>
+</div>
+<div class="resume-action"><div class="resume-monogram">AB</div><a class="btn gold" href="resume.html">مشاهده رزومه کامل ←</a><span class="resume-caption">DIGIBENIS · PROFILE</span></div>
+</div></div></section>
 <footer id="about"><div class="wrap">
 <div class="footer-grid">
 <div><div class="footer-brand">▤ DigiBenis</div><p>اندیشه پرواز می‌کند، فردا را می‌سازد.<br>رسانه‌ای برای یادگیری، نگاه تازه و رشد در جهان کسب‌وکار و زندگی.</p></div>
