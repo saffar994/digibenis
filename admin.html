@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<title>پنل مدیریت | DigiBenis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe5;--panel:#fffaf2;--ink:#171612;--muted:#827969;--gold:#d4aa59;--gold2:#f1d18c;--line:#e9dfd0;--dark:#11110f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Vazirmatn,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+aside{background:var(--dark);color:#eee7da;padding:24px 17px;display:flex;flex-direction:column;gap:25px}
+.logo{font:800 27px Georgia,serif;color:var(--gold2);padding:0 10px}.logo b{color:#fff}
+.admin-label{font-size:10px;color:#a99d87;padding:0 10px;margin-top:-19px}
+nav{display:grid;gap:7px}.nav-btn{border:0;background:transparent;color:#d6cebf;text-align:right;padding:11px 13px;border-radius:10px;font-size:12px}.nav-btn.active,.nav-btn:hover{background:#2b281f;color:var(--gold2)}.nav-btn span{display:inline-block;width:27px;font-size:16px}
+.aside-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 9px;color:#bcb3a4;font-size:10px;line-height:2}
+main{padding:27px 32px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.top h1{font-size:24px;margin:0}.top p{font-size:11px;color:var(--muted);margin:4px 0 0}.top-actions{display:flex;gap:9px;align-items:center}.preview{border:1px solid #d7c7a9;border-radius:22px;padding:8px 13px;background:#fffaf2;color:#66502a;font-size:10px;text-decoration:none}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f2d28d,#b98732);font-weight:800;color:#21190c}
+.notice{background:#fff4d9;border:1px solid #e9d19c;color:#705523;border-radius:12px;padding:12px 15px;font-size:11px;margin-bottom:20px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:25px;margin:6px 0 1px}.stat em{font-style:normal;color:#9b7837;font-size:9px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:17px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{font-size:15px;margin:0}.sub{font-size:10px;color:var(--muted)}
+.btn{border:0;border-radius:9px;padding:9px 14px;font-size:10px;font-weight:700}.btn.gold{background:linear-gradient(120deg,#f2d58e,#c39139);color:#201708}.btn.dark{background:#171612;color:#f4d38d}.btn.light{background:#f0e8d9;color:#594b32}
+table{width:100%;border-collapse:collapse;font-size:11px;text-align:right}th{color:#877c69;font-weight:600;background:#f7f0e5}td,th{padding:12px 10px;border-bottom:1px solid #eee5d8}tr:last-child td{border:0}.product-name{font-weight:700}.type{font-size:9px;color:#8a682c;background:#f3ead8;border-radius:20px;padding:4px 8px;white-space:nowrap}.status{font-size:9px;color:#5e704d}.muted{color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:15px}.activity{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eee5d8;font-size:10px}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px;flex-shrink:0}
+.view{display:none}.view.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:10px;color:#746a59}.field input,.field select{width:100%;border:1px solid #e1d5c3;border-radius:9px;background:#fffdf8;padding:10px;font-size:11px;outline:none}.field.full{grid-column:1/-1}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:205px 1fr}main{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.layout{grid-template-columns:1fr}aside{padding:13px;gap:10px}.logo{font-size:22px}.admin-label{display:none}nav{display:flex;overflow:auto;gap:5px}.nav-btn{white-space:nowrap;padding:8px 10px}.nav-btn span{width:auto;margin-left:5px}.aside-bottom{display:none}main{padding:19px 12px}.top h1{font-size:19px}.top{align-items:flex-start}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.quick{grid-template-columns:1fr}.panel{padding:13px;overflow:auto}table{min-width:520px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo">Digi<b>Benis</b></div><div class="admin-label">پنل مدیریت فروشگاه</div>
+<nav>
+<button class="nav-btn active" data-view="dashboard"><span>▦</span>نمای کلی</button>
+<button class="nav-btn" data-view="products"><span>▣</span>مدیریت محصولات</button>
+<button class="nav-btn" data-view="orders"><span>▤</span>سفارش‌ها</button>
+<button class="nav-btn" data-view="categories"><span>◈</span>دسته‌بندی‌ها</button>
+<button class="nav-btn" data-view="settings"><span>⚙</span>تنظیمات فروشگاه</button>
+</nav>
+<div class="aside-bottom">DigiBenis Admin<br>پیش‌نمایش رابط مدیریت · نسخه آزمایشی</div>
+</aside>
+<main>
+<div class="top"><div><h1 id="page-title">نمای کلی</h1><p>سلام، به فضای مدیریت DigiBenis خوش آمدی.</p></div><div class="top-actions"><a class="preview" href="shop.html">مشاهده فروشگاه ↗</a><div class="avatar">AB</div></div></div>
+<div class="notice">این صفحه فعلاً پیش‌نمایش طراحی پنل است؛ اطلاعات نمونه هستند و عملیات ثبت یا ویرایش هنوز به فروشگاه عمومی متصل نیست.</div>
+<section class="view active" id="dashboard">
+<div class="stats">
+<div class="stat"><small>کل محصولات</small><strong>۶</strong><em>۳ خدمت · ۲ دیجیتال · ۱ فیزیکی</em></div>
+<div class="stat"><small>سفارش‌های امروز</small><strong>۰</strong><em>داده نمونه</em></div>
+<div class="stat"><small>در انتظار پیگیری</small><strong>۰</strong><em>درخواست جدید</em></div>
+<div class="stat"><small>دسته‌بندی‌ها</small><strong>۳</strong><em>فعال در ویترین</em></div>
+</div>
+<div class="panel"><div class="panel-head"><h2>محصولات اخیر</h2><button class="btn dark" data-go="products">مدیریت محصولات</button></div>
+<table><thead><tr><th>نام محصول</th><th>نوع</th><th>قیمت</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td class="product-name">طراحی وب‌سایت</td><td><span class="type">خدمت</span></td><td>استعلام هزینه</td><td class="status">نمایش در ویترین</td></tr>
+<tr><td class="product-name">سئو و بهینه‌سازی</td><td><span class="type">خدمت</span></td><td>استعلام هزینه</td><td class="status">نمایش در ویترین</td></tr>
+<tr><td class="product-name">کتاب و محتوای آموزشی</td><td><span class="type">دیجیتال</span></td><td>به‌زودی</td><td class="muted">پیش‌نویس</td></tr>
+</tbody></table></div>
+<div class="quick"><div class="panel"><div class="panel-head"><h2>دسترسی سریع</h2></div><button class="btn gold" data-go="products">＋ افزودن محصول</button> <button class="btn light" data-go="orders">بررسی سفارش‌ها</button></div>
+<div class="panel"><div class="panel-head"><h2>آخرین فعالیت‌ها</h2></div><div class="activity"><i class="dot"></i><div>صفحه فروشگاه طراحی و ایجاد شد<br><span class="muted">ثبت نسخه اولیه</span></div></div><div class="activity"><i class="dot"></i><div>سه گروه محصول برای ویترین تعریف شد<br><span class="muted">خدمات، دیجیتال، فیزیکی</span></div></div></div></div>
+</section>
+<section class="view" id="products"><div class="panel"><div class="panel-head"><h2>مدیریت محصولات</h2><button class="btn gold" id="add-product">＋ محصول جدید</button></div><table><thead><tr><th>نام</th><th>دسته</th><th>قیمت</th><th>وضعیت</th></tr></thead><tbody><tr><td>طراحی وب‌سایت</td><td>خدمات</td><td>استعلام</td><td>فعال</td></tr><tr><td>سئو و بهینه‌سازی</td><td>خدمات</td><td>استعلام</td><td>فعال</td></tr><tr><td>تولید محتوا و هوش مصنوعی</td><td>خدمات</td><td>استعلام</td><td>فعال</td></tr><tr><td>کتاب و محتوای آموزشی</td><td>دیجیتال</td><td>تعیین نشده</td><td>پیش‌نویس</td></tr><tr><td>قالب‌ها و ابزارها</td><td>دیجیتال</td><td>تعیین نشده</td><td>پیش‌نویس</td></tr><tr><td>محصولات منتخب</td><td>فیزیکی</td><td>تعیین نشده</td><td>پیش‌نویس</td></tr></tbody></table></div>
+<div class="panel" id="product-form" hidden><div class="panel-head"><h2>افزودن محصول جدید · نمونه نمایشی</h2></div><div class="form-grid"><div class="field"><label>نام محصول</label><input placeholder="مثلاً طراحی سایت فروشگاهی"></div><div class="field"><label>دسته‌بندی</label><select><option>خدمات دیجیتال</option><option>محصول دیجیتال</option><option>محصول فیزیکی</option></select></div><div class="field"><label>قیمت (تومان)</label><input placeholder="قیمت را وارد کنید"></div><div class="field"><label>وضعیت</label><select><option>پیش‌نویس</option><option>نمایش در فروشگاه</option></select></div><div class="field full"><label>توضیحات کوتاه</label><input placeholder="توضیح محصول"></div></div><p class="muted" style="font-size:10px">فرم صرفاً برای نمایش چیدمان است و اطلاعات آن ذخیره نمی‌شود.</p></div>
+</section>
+<section class="view" id="orders"><div class="panel"><div class="panel-head"><h2>سفارش‌ها و درخواست‌ها</h2><span class="sub">در انتظار اتصال به سامانه ثبت سفارش</span></div><div class="empty">هنوز سفارش واقعی به این پنل متصل نشده است.<br>پس از راه‌اندازی بخش ثبت سفارش، درخواست‌های مشتریان در این قسمت نمایش داده می‌شوند.</div></div></section>
+<section class="view" id="categories"><div class="panel"><div class="panel-head"><h2>دسته‌بندی‌های فروشگاه</h2></div><table><thead><tr><th>عنوان</th><th>توضیح</th><th>وضعیت</th></tr></thead><tbody><tr><td>خدمات دیجیتال</td><td>طراحی سایت، سئو، محتوا و اتوماسیون</td><td>فعال</td></tr><tr><td>محصولات دیجیتال</td><td>کتاب، فایل و ابزار آموزشی</td><td>در حال تکمیل</td></tr><tr><td>محصولات فیزیکی</td><td>کالاهای منتخب</td><td>در حال تکمیل</td></tr></tbody></table></div></section>
+<section class="view" id="settings"><div class="panel"><div class="panel-head"><h2>تنظیمات فروشگاه</h2></div><div class="form-grid"><div class="field"><label>نام فروشگاه</label><input value="DigiBenis"></div><div class="field"><label>روش ثبت سفارش</label><select><option>تماس مستقیم و استعلام</option><option>سبد خرید و پرداخت آنلاین (مرحله بعد)</option></select></div><div class="field"><label>شماره تماس سفارش</label><input value="09192477435"></div><div class="field"><label>واحد قیمت</label><select><option>تومان</option></select></div></div><p class="muted" style="font-size:10px">تنظیمات در این نسخه ذخیره نمی‌شوند.</p></div></section>
+</main></div>
+<script>
+const titles={dashboard:"نمای کلی",products:"مدیریت محصولات",orders:"سفارش‌ها",categories:"دسته‌بندی‌ها",settings:"تنظیمات فروشگاه"};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('page-title').textContent=titles[id]||"پنل مدیریت";window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+document.getElementById('add-product').addEventListener('click',()=>{const f=document.getElementById('product-form');f.hidden=!f.hidden;});
+</script>
+</body></html>
