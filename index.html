@@ -97,6 +97,26 @@ footer{background:#24231f;border-color:#3b3931}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{text-align:center}.hero{padding-top:56px}}
 @media(max-width:600px){.hero{padding:48px 0 38px}.orbit{width:250px}}
 
+
+/* رزومه و راه‌های ارتباطی */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.about-card,.contact-card{background:#fffdf8;border:1px solid #e0d8c9;padding:26px;border-radius:5px}
+.about-intro{font-size:14px;color:#625e55;line-height:2.2;margin:8px 0 20px}
+.about-name{font-size:26px;margin:0;color:#292820}
+.about-role{color:#8b6427;font-size:12px;font-weight:700}
+.resume-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.resume-item{padding:13px;border:1px solid #e8dfcf;background:#f8f5ed}
+.resume-item b{display:block;font-size:12px;color:#292820}
+.resume-item span{font-size:10px;color:#77736a}
+.contact-list{display:grid;gap:12px;margin-top:16px}
+.contact-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border-bottom:1px solid #e8dfcf;color:#292820}
+.contact-item small{display:block;color:#77736a;font-size:10px}
+.contact-item strong{direction:ltr;unicode-bidi:embed;font-size:13px}
+.contact-item a{color:#79551d;font-weight:700}
+.about-note{font-size:10px;color:#77736a;margin-top:15px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}.resume-list{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.resume-list{grid-template-columns:1fr}.contact-item{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -105,14 +125,14 @@ footer{background:#24231f;border-color:#3b3931}
  <div class="wrap nav">
   <a class="brand" href="#home" aria-label="DigiBenis صفحه اصلی"><span class="brand-mark">د</span><span>Digi<b>Benis</b></span></a>
   <nav class="navlinks" aria-label="منوی اصلی">
-   <a class="active" href="#home">خانه</a><a href="#worlds">حوزه‌های محتوا</a><a href="#categories">دسته‌بندی اصناف</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a>
+   <a class="active" href="#home">خانه</a><a href="#worlds">حوزه‌های محتوا</a><a href="#categories">دسته‌بندی اصناف</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a><a href="#about">درباره من</a>
   </nav>
   <a class="nav-cta" href="https://digibenis.blogfa.com/" target="_blank" rel="noopener">وبلاگ فعلی ↗</a>
   <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
  </div>
 </header>
 <nav class="mobile-panel" id="mobilePanel" aria-label="منوی موبایل">
- <a href="#home">خانه</a><a href="#worlds">حوزه‌های محتوا</a><a href="#categories">دسته‌بندی اصناف</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a><a href="https://digibenis.blogfa.com/" target="_blank" rel="noopener">وبلاگ فعلی ↗</a>
+ <a href="#home">خانه</a><a href="#worlds">حوزه‌های محتوا</a><a href="#categories">دسته‌بندی اصناف</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a><a href="#about">درباره من</a><a href="https://digibenis.blogfa.com/" target="_blank" rel="noopener">وبلاگ فعلی ↗</a>
 </nav>
 <main id="home">
 <section class="hero">
@@ -185,6 +205,40 @@ footer{background:#24231f;border-color:#3b3931}
   </div>
  </div>
 </section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="section-head"><div><span class="section-kicker">ABOUT & PROFILE</span><h2>درباره من</h2><p>تجربه، خلاقیت و نگاه دیجیتال در کنار هم</p></div></div>
+  <div class="about-grid">
+   <article class="about-card">
+    <span class="about-role">طراح دیجیتال | تولیدکننده محتوا | فعال حوزه بازاریابی</span>
+    <h3 class="about-name">احمد صفار بنیس</h3>
+    <p class="about-intro">در مسیر حرفه‌ای خود، میان طراحی، فناوری، بازاریابی و تولید محتوا حرکت کرده‌ام. تجربه کار در حوزه خدمات چاپ و کامپیوتر، طراحی وب و گرافیک، سئو و بازاریابی به من کمک کرده است تا مسائل کسب‌وکار را هم از زاویه خلاقیت و هم از نگاه اجرایی ببینم. این روزها تمرکز من بر توسعه تجربه‌های دیجیتال و استفاده کاربردی از هوش مصنوعی برای رشد کسب‌وکارهاست.</p>
+    <h4>مهارت‌ها و حوزه‌های فعالیت</h4>
+    <div class="resume-list">
+     <div class="resume-item"><b>طراحی گرافیک و هویت بصری</b><span>طراحی محتوای بصری و تبلیغاتی</span></div>
+     <div class="resume-item"><b>طراحی وب‌سایت</b><span>طراحی و راه‌اندازی وب‌سایت</span></div>
+     <div class="resume-item"><b>تولید محتوا و سئو</b><span>برنامه‌ریزی محتوا و بهینه‌سازی</span></div>
+     <div class="resume-item"><b>بازاریابی و تبلیغات</b><span>تجربه مدیریت فروش و تبلیغات</span></div>
+     <div class="resume-item"><b>هوش مصنوعی و ابزارهای دیجیتال</b><span>بررسی و پیاده‌سازی کاربردهای نو</span></div>
+     <div class="resume-item"><b>خدمات چاپ و کامپیوتر</b><span>تجربه اجرایی و ارتباط با مشتری</span></div>
+    </div>
+    <p class="about-note">این معرفی، خلاصه‌ای از سوابق و زمینه‌های فعالیت است؛ جزئیات پروژه‌ها و نمونه‌کارها به‌مرور به این بخش افزوده می‌شود.</p>
+   </article>
+   <aside class="contact-card">
+    <span class="section-kicker">GET IN TOUCH</span>
+    <h3>راه‌های ارتباطی</h3>
+    <p class="about-intro">برای همکاری، مشاوره و گفت‌وگو درباره پروژه‌های دیجیتال با من در ارتباط باشید.</p>
+    <div class="contact-list">
+     <div class="contact-item"><div><small>شماره تماس اول</small><strong>09105929795</strong></div><a href="tel:+989105929795">تماس</a></div>
+     <div class="contact-item"><div><small>شماره تماس دوم</small><strong>09192477435</strong></div><a href="tel:+989192477435">تماس</a></div>
+     <div class="contact-item"><div><small>پست الکترونیکی</small><strong>Digibenis@gmail.com</strong></div><a href="mailto:Digibenis@gmail.com">ارسال ایمیل</a></div>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
 <div class="quote-band"><div class="wrap"><blockquote>«اندیشه پرواز می‌کند، <span>فردا را می‌سازد.</span>»</blockquote><span class="section-kicker">DigiBenis — Think • Learn • Create</span></div></div>
 </main>
 <footer>
@@ -192,8 +246,8 @@ footer{background:#24231f;border-color:#3b3931}
   <div class="footer-top">
    <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">د</span><span>Digi<b>Benis</b></span></a><p>مجله‌ای چندصنفی برای پیوند دانش کاربردی، تجربه کسب‌وکار، فناوری و جهان اندیشه.</p></div>
    <div class="footer-links">
-    <div><b>کاوش</b><a href="#categories">دسته‌بندی‌ها</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a></div>
-    <div><b>دسترسی</b><a href="https://digibenis.blogfa.com/" target="_blank" rel="noopener">وبلاگ فعلی</a><a href="mailto:digibenis@gmail.com">ارتباط با DigiBenis</a></div>
+    <div><b>کاوش</b><a href="#categories">دسته‌بندی‌ها</a><a href="#magazine">مجله</a><a href="#media">پادکست و ویدئو</a><a href="#about">درباره من و رزومه</a></div>
+    <div><b>دسترسی</b><a href="https://digibenis.blogfa.com/" target="_blank" rel="noopener">وبلاگ فعلی</a><a href="#about">رزومه و درباره من</a><a href="tel:+989105929795">تماس: 09105929795</a><a href="tel:+989192477435">تماس: 09192477435</a><a href="mailto:Digibenis@gmail.com">Digibenis@gmail.com</a></div>
    </div>
   </div>
   <div class="copyright"><span>© <span id="year">۲۰۲۶</span> DigiBenis. تمامی حقوق محفوظ است.</span><span>اندیشه پرواز می‌کند، فردا را می‌سازد.</span></div>
