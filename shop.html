@@ -40,7 +40,25 @@ footer{background:#090909;color:#cfc7b9;padding:23px 0;text-align:center;font-si
 <article class="card" data-kind="physical"><div class="visual physical"><span class="tag">محصول فیزیکی</span>◇</div><div class="body"><h3>محصولات منتخب</h3><p>بخش محصولات فیزیکی برای معرفی و عرضه کالاهای منتخب در نظر گرفته شده است؛ جزئیات پس از تعیین موجودی اضافه می‌شود.</p><div class="foot"><span class="price">به‌زودی</span><span class="order soon">در حال آماده‌سازی</span></div></div></article>
 </div>
 
-<section id="category-details" class="detail-area" hidden aria-live="polite">
+<section class="print-config" id="print-config">
+<h3>محاسبه مشخصات و ثبت سفارش چاپ</h3>
+<p>نوع خدمت و مشخصات کار را انتخاب کنید. تعداد برگ و روی چاپ به‌صورت خودکار محاسبه می‌شود؛ مبلغ نهایی پس از تطبیق تعرفه معتبر اعلام خواهد شد.</p>
+<div class="print-grid">
+<div class="print-field"><label for="print-kind">نوع خدمت</label><select id="print-kind"><option value="کپی">کپی</option><option value="پرینت از فایل">پرینت از فایل</option><option value="چاپ دیجیتال">چاپ دیجیتال</option></select></div>
+<div class="print-field"><label for="print-color">نوع چاپ</label><select id="print-color"><option>سیاه‌وسفید</option><option>رنگی</option></select></div>
+<div class="print-field"><label for="print-side">نحوه چاپ</label><select id="print-side"><option value="یک‌رو">یک‌رو</option><option value="دورو">دورو</option></select></div>
+<div class="print-field"><label for="print-size">ابعاد کاغذ</label><select id="print-size"><option>A5</option><option selected>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option><option>ابعاد دلخواه</option></select></div>
+<div class="print-field"><label for="print-paper">نوع کاغذ</label><select id="print-paper"><option>معمولی</option><option>گلاسه</option><option>تحریر</option><option>مقوایی</option><option>سایر / نیاز به مشاوره</option></select></div>
+<div class="print-field"><label for="print-qty">تعداد برگ / نسخه</label><input id="print-qty" type="number" min="1" step="1" value="1"></div>
+<div class="print-field"><label for="print-pages">تعداد صفحات فایل (برای پرینت)</label><input id="print-pages" type="number" min="1" step="1" value="1"></div>
+<div class="print-field"><label for="print-copies">تعداد نسخه</label><input id="print-copies" type="number" min="1" step="1" value="1"></div>
+<div class="print-field"><label for="print-name">نام و نام خانوادگی</label><input id="print-name" type="text" placeholder="نام سفارش‌دهنده"></div>
+<div class="print-field"><label for="print-phone">شماره تماس</label><input id="print-phone" type="tel" placeholder="شماره تماس"></div>
+<div class="print-field" style="grid-column:1/-1"><label for="print-notes">توضیحات سفارش</label><input id="print-notes" type="text" placeholder="مثلاً فایل آماده است، کاغذ خاص یا زمان تحویل..."></div>
+</div>
+<div class="print-result" id="print-result" aria-live="polite">تعداد برگ موردنیاز: ۱ · نوع چاپ: یک‌رو</div>
+<div class="print-actions"><button type="button" id="print-order">ارسال سفارش در واتساپ</button><button type="button" class="secondary" id="print-reset">پاک کردن فرم</button></div>
+</section>\n<section id="category-details" class="detail-area" hidden aria-live="polite">
 <h2 id="detail-title">جزئیات خدمات</h2><p id="detail-description"></p>
 <div id="detail-list" class="detail-list"></div>
 </section>
@@ -58,66 +76,34 @@ footer{background:#090909;color:#cfc7b9;padding:23px 0;text-align:center;font-si
 </div></main>
 <footer><div class="wrap"><strong>DigiBenis</strong> · اندیشه پرواز می‌کند، فردا را می‌سازد.</div></footer>
 <script>
-const categoryDetails={
- service:{title:'خدمات دیجیتال',description:'خدمات تخصصی DigiBenis؛ شرح نیازتان را بفرستید تا پس از بررسی، پیشنهاد و قیمت دقیق اعلام شود.',items:[
- ['طراحی سایت شخصی','طراحی متناسب با هویت فردی و معرفی خدمات'],
- ['طراحی سایت شرکتی','معرفی شرکت، خدمات و راه‌های ارتباطی'],
- ['طراحی فروشگاه اینترنتی','کاتالوگ، مدیریت محصولات و مسیر سفارش'],
- ['سئو و بهینه‌سازی سایت','بررسی فنی، ساختار محتوا و بهبود دیده‌شدن'],
- ['تولید محتوای متنی','مقاله، صفحه خدمات و محتوای وب‌سایت'],
- ['تولید محتوای تصویری','طراحی گرافیک و محتوای شبکه‌های اجتماعی'],
- ['راه‌اندازی دستیار هوشمند','طراحی دستیار متناسب با فرایند کسب‌وکار']
- ]},
- printing:{title:'خدمات چاپ؛ دیجیتال و افست',description:'محصول چاپی، اندازه، جنس کاغذ، تیراژ و خدمات تکمیلی را مشخص کنید. قیمت نهایی پس از دریافت مشخصات سفارش اعلام می‌شود.',items:[
- ['چاپ دیجیتال کارت ویزیت','مناسب سفارش‌های کم‌تیراژ و فوری'],
- ['چاپ دیجیتال تراکت و بروشور','ابعاد و نوع کاغذ طبق سفارش'],
- ['چاپ دیجیتال سربرگ و پاکت','چاپ اداری در تیراژ محدود'],
- ['چاپ دیجیتال کاتالوگ و کتابچه','بر اساس تعداد صفحات و نوع صحافی'],
- ['چاپ پوستر و اقلام تبلیغاتی','ابعاد، گرماژ و روکش انتخابی'],
- ['چاپ افست کارت ویزیت','مناسب سفارش‌های تیراژ بالاتر'],
- ['چاپ افست تراکت و بروشور','قیمت وابسته به تیراژ و مشخصات کاغذ'],
- ['چاپ افست سربرگ و پاکت','ابعاد، تعداد رنگ و تیراژ'],
- ['چاپ افست کاتالوگ و مجله','تعداد صفحات، فرم‌بندی و صحافی'],
- ['چاپ افست پوستر و بسته‌بندی','بر اساس ابعاد و مشخصات فنی']
- ]},
- cyber:{title:'خدمات کافی‌نت',description:'این بخش فقط شامل کپی، پرینت و اسکن است. قیمت‌ها باید مطابق ردیف دقیق نرخ‌نامه کافی‌نت سال ۱۴۰۵ تکمیل شوند؛ تا زمان تطبیق سند، مبلغ حدسی نمایش داده نمی‌شود.',items:[
- ['کپی سیاه‌وسفید','قیمت بر اساس اندازه کاغذ و یک‌رو یا دورو'],
- ['کپی رنگی','قیمت بر اساس اندازه کاغذ و نوع چاپ'],
- ['پرینت سیاه‌وسفید','قیمت بر اساس اندازه و یک‌رو یا دورو'],
- ['پرینت رنگی','قیمت بر اساس نوع فایل و پوشش رنگ'],
- ['اسکن اسناد','قیمت بر اساس اندازه و تعداد صفحات']
- ]}
-};
-const details=document.getElementById('category-details');
-const title=document.getElementById('detail-title');
-const desc=document.getElementById('detail-description');
-const list=document.getElementById('detail-list');
-const orderBase='https://wa.me/989192477435?text=';
-function showDetails(key){
- const data=categoryDetails[key];
- if(!data){details.hidden=true;return;}
- title.textContent=data.title;desc.textContent=data.description;list.replaceChildren();
- data.items.forEach(([name,info])=>{
-  const item=document.createElement('article');item.className='detail-item';
-  const copy=document.createElement('div');const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=info;copy.append(h,p);
-  const right=document.createElement('div');right.style.display='flex';right.style.alignItems='center';right.style.gap='8px';
-  const price=document.createElement('span');price.className='price';price.textContent='استعلام قیمت';
-  const a=document.createElement('a');a.href=orderBase+encodeURIComponent('سلام، برای سفارش '+name+' از فروشگاه DigiBenis راهنمایی و اعلام قیمت می‌خواهم.');a.target='_blank';a.rel='noopener';a.textContent='سفارش';
-  right.append(price,a);item.append(copy,right);list.append(item);
- });
- details.hidden=false;
+const fields=['print-kind','print-color','print-side','print-size','print-paper','print-qty','print-pages','print-copies','print-name','print-phone','print-notes'];
+const get=id=>document.getElementById(id).value;
+function updatePrintSummary(){
+ const qty=Math.max(1,Number(get('print-qty'))||1);
+ const pages=Math.max(1,Number(get('print-pages'))||1);
+ const copies=Math.max(1,Number(get('print-copies'))||1);
+ const sheets=get('print-kind')==='پرینت از فایل'?Math.ceil(pages/(get('print-side')==='دورو'?2:1))*copies:qty*copies;
+ document.getElementById('print-result').textContent='تعداد برگ موردنیاز: '+sheets.toLocaleString('fa-IR')+' · '+get('print-kind')+' · '+get('print-color')+' · '+get('print-side')+' · '+get('print-size');
+ return sheets;
 }
-document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));button.classList.add('active');
- const f=button.dataset.filter;
- document.querySelectorAll('.card').forEach(card=>card.hidden=!(f==='all'||card.dataset.kind===f));
- showDetails(f);
- if(f!=='all')details.scrollIntoView({behavior:'smooth',block:'start'});
-}));
-document.querySelectorAll('.card .order[href^="tel:"]').forEach(link=>{
- const card=link.closest('.card');const heading=card.querySelector('h3')?.textContent||'خدمات فروشگاه';
- link.href=orderBase+encodeURIComponent('سلام، برای '+heading+' از فروشگاه DigiBenis درخواست راهنمایی و قیمت دارم.');
- link.target='_blank';link.rel='noopener';link.textContent='سفارش در واتساپ';
+fields.forEach(id=>document.getElementById(id).addEventListener('input',updatePrintSummary));
+document.getElementById('print-order').addEventListener('click',()=>{
+ const sheets=updatePrintSummary();
+ const lines=['سلام، درخواست سفارش چاپ از فروشگاه DigiBenis دارم.',
+ 'نوع خدمت: '+get('print-kind'),'نوع چاپ: '+get('print-color'),'نحوه چاپ: '+get('print-side'),
+ 'ابعاد: '+get('print-size'),'نوع کاغذ: '+get('print-paper'),'تعداد برگ/نسخه ورودی: '+get('print-qty'),
+ 'تعداد صفحات فایل: '+get('print-pages'),'تعداد نسخه: '+get('print-copies'),'برگ محاسبه‌شده: '+sheets,
+ 'نام: '+get('print-name'),'شماره تماس: '+get('print-phone'),'توضیحات: '+get('print-notes'),
+ 'لطفاً قیمت نهایی و زمان تحویل را اعلام کنید.'];
+ window.open('https://wa.me/989192477435?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
 });
+document.getElementById('print-reset').addEventListener('click',()=>{
+ document.getElementById('print-kind').value='کپی';document.getElementById('print-color').value='سیاه‌وسفید';
+ document.getElementById('print-side').value='یک‌رو';document.getElementById('print-size').value='A4';
+ document.getElementById('print-paper').value='معمولی';document.getElementById('print-qty').value=1;
+ document.getElementById('print-pages').value=1;document.getElementById('print-copies').value=1;
+ ['print-name','print-phone','print-notes'].forEach(id=>document.getElementById(id).value='');updatePrintSummary();
+});
+updatePrintSummary();
 </script>
 </body></html>
