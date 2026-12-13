@@ -40,10 +40,84 @@ footer{background:#090909;color:#cfc7b9;padding:23px 0;text-align:center;font-si
 <article class="card" data-kind="physical"><div class="visual physical"><span class="tag">محصول فیزیکی</span>◇</div><div class="body"><h3>محصولات منتخب</h3><p>بخش محصولات فیزیکی برای معرفی و عرضه کالاهای منتخب در نظر گرفته شده است؛ جزئیات پس از تعیین موجودی اضافه می‌شود.</p><div class="foot"><span class="price">به‌زودی</span><span class="order soon">در حال آماده‌سازی</span></div></div></article>
 </div>
 
-<div class="note">توجه: این نسخه، ویترین اولیه فروشگاه است. قیمت، موجودی و مشخصات کالاها تا زمان دریافت اطلاعات واقعی درج نشده‌اند. سفارش خدمات فعلاً از طریق تماس مستقیم انجام می‌شود؛ پرداخت آنلاین و سبد خرید در مرحله بعد قابل اضافه‌شدن است.</div>
+<section id="category-details" class="detail-area" hidden aria-live="polite">
+<h2 id="detail-title">جزئیات خدمات</h2><p id="detail-description"></p>
+<div id="detail-list" class="detail-list"></div>
+</section>
+<style>
+.detail-area{margin:28px 0 12px;background:#fffaf2;border:1px solid var(--line);border-radius:18px;padding:22px}
+.detail-area h2{margin:0 0 6px;font-size:23px;border-right:4px solid var(--gold);padding-right:12px}
+.detail-area>p{margin:0 0 16px;color:var(--muted);font-size:12px}
+.detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detail-item{background:#fffdf8;border:1px solid #eee5d8;border-radius:12px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.detail-item h3{font-size:13px;margin:0 0 3px}.detail-item p{font-size:10px;color:var(--muted);margin:0}.detail-item .price{white-space:nowrap}
+.detail-item a{background:#111;color:var(--gold2);border-radius:20px;padding:6px 11px;font-size:10px;white-space:nowrap}
+@media(max-width:600px){.detail-list{grid-template-columns:1fr}.detail-area{padding:15px}.detail-item{align-items:flex-start;flex-wrap:wrap}}
+</style>
+\n<div class="note">توجه: این نسخه، ویترین اولیه فروشگاه است. قیمت، موجودی و مشخصات کالاها تا زمان دریافت اطلاعات واقعی درج نشده‌اند. سفارش خدمات فعلاً از طریق تماس مستقیم انجام می‌شود؛ پرداخت آنلاین و سبد خرید در مرحله بعد قابل اضافه‌شدن است.</div>
 </div></main>
 <footer><div class="wrap"><strong>DigiBenis</strong> · اندیشه پرواز می‌کند، فردا را می‌سازد.</div></footer>
 <script>
-document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));button.classList.add('active');const f=button.dataset.filter;document.querySelectorAll('.card').forEach(card=>card.hidden=!(f==='all'||card.dataset.kind===f));}));
+const categoryDetails={
+ service:{title:'خدمات دیجیتال',description:'خدمات تخصصی DigiBenis؛ شرح نیازتان را بفرستید تا پس از بررسی، پیشنهاد و قیمت دقیق اعلام شود.',items:[
+ ['طراحی سایت شخصی','طراحی متناسب با هویت فردی و معرفی خدمات'],
+ ['طراحی سایت شرکتی','معرفی شرکت، خدمات و راه‌های ارتباطی'],
+ ['طراحی فروشگاه اینترنتی','کاتالوگ، مدیریت محصولات و مسیر سفارش'],
+ ['سئو و بهینه‌سازی سایت','بررسی فنی، ساختار محتوا و بهبود دیده‌شدن'],
+ ['تولید محتوای متنی','مقاله، صفحه خدمات و محتوای وب‌سایت'],
+ ['تولید محتوای تصویری','طراحی گرافیک و محتوای شبکه‌های اجتماعی'],
+ ['راه‌اندازی دستیار هوشمند','طراحی دستیار متناسب با فرایند کسب‌وکار']
+ ]},
+ printing:{title:'خدمات چاپ؛ دیجیتال و افست',description:'محصول چاپی، اندازه، جنس کاغذ، تیراژ و خدمات تکمیلی را مشخص کنید. قیمت نهایی پس از دریافت مشخصات سفارش اعلام می‌شود.',items:[
+ ['چاپ دیجیتال کارت ویزیت','مناسب سفارش‌های کم‌تیراژ و فوری'],
+ ['چاپ دیجیتال تراکت و بروشور','ابعاد و نوع کاغذ طبق سفارش'],
+ ['چاپ دیجیتال سربرگ و پاکت','چاپ اداری در تیراژ محدود'],
+ ['چاپ دیجیتال کاتالوگ و کتابچه','بر اساس تعداد صفحات و نوع صحافی'],
+ ['چاپ پوستر و اقلام تبلیغاتی','ابعاد، گرماژ و روکش انتخابی'],
+ ['چاپ افست کارت ویزیت','مناسب سفارش‌های تیراژ بالاتر'],
+ ['چاپ افست تراکت و بروشور','قیمت وابسته به تیراژ و مشخصات کاغذ'],
+ ['چاپ افست سربرگ و پاکت','ابعاد، تعداد رنگ و تیراژ'],
+ ['چاپ افست کاتالوگ و مجله','تعداد صفحات، فرم‌بندی و صحافی'],
+ ['چاپ افست پوستر و بسته‌بندی','بر اساس ابعاد و مشخصات فنی']
+ ]},
+ cyber:{title:'خدمات کافی‌نت',description:'این بخش فقط شامل کپی، پرینت و اسکن است. قیمت‌ها باید مطابق ردیف دقیق نرخ‌نامه کافی‌نت سال ۱۴۰۵ تکمیل شوند؛ تا زمان تطبیق سند، مبلغ حدسی نمایش داده نمی‌شود.',items:[
+ ['کپی سیاه‌وسفید','قیمت بر اساس اندازه کاغذ و یک‌رو یا دورو'],
+ ['کپی رنگی','قیمت بر اساس اندازه کاغذ و نوع چاپ'],
+ ['پرینت سیاه‌وسفید','قیمت بر اساس اندازه و یک‌رو یا دورو'],
+ ['پرینت رنگی','قیمت بر اساس نوع فایل و پوشش رنگ'],
+ ['اسکن اسناد','قیمت بر اساس اندازه و تعداد صفحات']
+ ]}
+};
+const details=document.getElementById('category-details');
+const title=document.getElementById('detail-title');
+const desc=document.getElementById('detail-description');
+const list=document.getElementById('detail-list');
+const orderBase='https://wa.me/989192477435?text=';
+function showDetails(key){
+ const data=categoryDetails[key];
+ if(!data){details.hidden=true;return;}
+ title.textContent=data.title;desc.textContent=data.description;list.replaceChildren();
+ data.items.forEach(([name,info])=>{
+  const item=document.createElement('article');item.className='detail-item';
+  const copy=document.createElement('div');const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=info;copy.append(h,p);
+  const right=document.createElement('div');right.style.display='flex';right.style.alignItems='center';right.style.gap='8px';
+  const price=document.createElement('span');price.className='price';price.textContent='استعلام قیمت';
+  const a=document.createElement('a');a.href=orderBase+encodeURIComponent('سلام، برای سفارش '+name+' از فروشگاه DigiBenis راهنمایی و اعلام قیمت می‌خواهم.');a.target='_blank';a.rel='noopener';a.textContent='سفارش';
+  right.append(price,a);item.append(copy,right);list.append(item);
+ });
+ details.hidden=false;
+}
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+ const f=button.dataset.filter;
+ document.querySelectorAll('.card').forEach(card=>card.hidden=!(f==='all'||card.dataset.kind===f));
+ showDetails(f);
+ if(f!=='all')details.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.querySelectorAll('.card .order[href^="tel:"]').forEach(link=>{
+ const card=link.closest('.card');const heading=card.querySelector('h3')?.textContent||'خدمات فروشگاه';
+ link.href=orderBase+encodeURIComponent('سلام، برای '+heading+' از فروشگاه DigiBenis درخواست راهنمایی و قیمت دارم.');
+ link.target='_blank';link.rel='noopener';link.textContent='سفارش در واتساپ';
+});
 </script>
 </body></html>
